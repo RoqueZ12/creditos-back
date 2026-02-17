@@ -1,0 +1,403 @@
+{
+  "info": {
+    "name": "Sistema de Créditos API",
+    "_postman_id": "creditos-api-collection",
+    "description": "Colección completa de endpoints para el Sistema de Control de Créditos",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{access_token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000/api",
+      "type": "string"
+    },
+    {
+      "key": "access_token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.collectionVariables.set(\"access_token\", jsonData.access_token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@creditos.com\",\n  \"password\": \"password\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{base_url}}/login"
+          }
+        },
+        {
+          "name": "Get User",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/user"
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{base_url}}/logout"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Clientes",
+      "item": [
+        {
+          "name": "Listar Clientes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/clientes?page=1&per_page=15",
+              "host": ["{{base_url}}"],
+              "path": ["clientes"],
+              "query": [
+                {"key": "page", "value": "1"},
+                {"key": "per_page", "value": "15"},
+                {"key": "search", "value": "", "disabled": true},
+                {"key": "estado", "value": "activo", "disabled": true}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Crear Cliente",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Carlos\",\n  \"apellido\": \"Mendoza\",\n  \"dni\": \"98765432\",\n  \"telefono\": \"987654321\",\n  \"email\": \"carlos@example.com\",\n  \"direccion\": \"Av. Grau 456\",\n  \"ciudad\": \"Piura\",\n  \"departamento\": \"Piura\",\n  \"limite_credito\": 10000.00,\n  \"estado\": \"activo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{base_url}}/clientes"
+          }
+        },
+        {
+          "name": "Ver Cliente",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/clientes/1"
+          }
+        },
+        {
+          "name": "Actualizar Cliente",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"telefono\": \"999888777\",\n  \"limite_credito\": 15000.00\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{base_url}}/clientes/1"
+          }
+        },
+        {
+          "name": "Estado de Cuenta",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/clientes/1/estado-cuenta"
+          }
+        },
+        {
+          "name": "Historial Créditos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/clientes/1/historial-creditos"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Créditos",
+      "item": [
+        {
+          "name": "Listar Créditos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/creditos",
+              "host": ["{{base_url}}"],
+              "path": ["creditos"],
+              "query": [
+                {"key": "cliente_id", "value": "1", "disabled": true},
+                {"key": "estado", "value": "pendiente", "disabled": true}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Crear Crédito",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cliente_id\": 1,\n  \"monto_total\": 2000.00,\n  \"plazo_dias\": 30,\n  \"tasa_interes\": 2.5,\n  \"fecha_credito\": \"2024-02-01\",\n  \"concepto\": \"Compra de mercadería para negocio\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{base_url}}/creditos"
+          }
+        },
+        {
+          "name": "Ver Crédito",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/creditos/1"
+          }
+        },
+        {
+          "name": "Actualizar Crédito",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"plazo_dias\": 45\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{base_url}}/creditos/1"
+          }
+        },
+        {
+          "name": "Cancelar Crédito",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": "{{base_url}}/creditos/1/cancelar"
+          }
+        },
+        {
+          "name": "Vencimientos Próximos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/creditos-vencimientos-proximos?dias=7",
+              "host": ["{{base_url}}"],
+              "path": ["creditos-vencimientos-proximos"],
+              "query": [
+                {"key": "dias", "value": "7"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Créditos Vencidos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/creditos-vencidos"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Pagos",
+      "item": [
+        {
+          "name": "Listar Pagos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/pagos"
+          }
+        },
+        {
+          "name": "Registrar Pago",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"credito_id\": 1,\n  \"monto\": 1000.00,\n  \"fecha_pago\": \"2024-02-15\",\n  \"metodo_pago\": \"efectivo\",\n  \"referencia_pago\": \"REF-001\",\n  \"observaciones\": \"Pago parcial\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{base_url}}/pagos"
+          }
+        },
+        {
+          "name": "Ver Pago",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/pagos/1"
+          }
+        },
+        {
+          "name": "Descargar Recibo PDF",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/pagos/1/recibo-pdf"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reportes",
+      "item": [
+        {
+          "name": "Cartera Total",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/reportes/cartera-total"
+          }
+        },
+        {
+          "name": "Cartera Vencida",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/reportes/cartera-vencida"
+          }
+        },
+        {
+          "name": "Flujo de Caja",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/reportes/flujo-caja?fecha_inicio=2024-01-01&fecha_fin=2024-01-31",
+              "host": ["{{base_url}}"],
+              "path": ["reportes", "flujo-caja"],
+              "query": [
+                {"key": "fecha_inicio", "value": "2024-01-01"},
+                {"key": "fecha_fin", "value": "2024-01-31"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Clientes Morosos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/reportes/clientes-morosos"
+          }
+        },
+        {
+          "name": "Cobranza Mensual",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/reportes/cobranza-mensual?mes=1&anio=2024",
+              "host": ["{{base_url}}"],
+              "path": ["reportes", "cobranza-mensual"],
+              "query": [
+                {"key": "mes", "value": "1"},
+                {"key": "anio", "value": "2024"}
+              ]
+            }
+          }
+        },
+        {
+          "name": "Exportar Excel",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tipo\": \"creditos\",\n  \"fecha_inicio\": \"2024-01-01\",\n  \"fecha_fin\": \"2024-01-31\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": "{{base_url}}/reportes/exportar-excel"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "KPIs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/dashboard/kpis"
+          }
+        },
+        {
+          "name": "Gráficas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/dashboard/graficas"
+          }
+        }
+      ]
+    }
+  ]
+}
